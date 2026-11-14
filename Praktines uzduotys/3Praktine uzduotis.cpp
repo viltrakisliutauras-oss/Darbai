@@ -130,6 +130,64 @@ int main()
                 cout << "Visa uzsakymo suma: " << suma << " Eur" << endl;
                 break;
             }
+            case 5: {
+                if (nuskaityta == 0)
+                {cout << "Pirmiausia nuskaitykite duomenis!" << endl;
+                    break;
+                }
+                cout << fixed << setprecision(2);
+                for (int i = 0; i < n; i++)
+                {int jauBuvo = 0;
+                    for (int j = 0; j < i; j++)
+                    {if (kategorijos[i] == kategorijos[j])
+                            jauBuvo = 1;
+                    }
+                    if (jauBuvo == 0)
+                    {double suma = 0;
+                        for (int j = 0; j < n; j++)
+                        {if (kategorijos[i] == kategorijos[j])
+                            {double eilutesSuma = kainos[j] * kiekiai[j];
+                                if (kiekiai[j] >= 10)
+                                    eilutesSuma *= 0.90;
+                                suma += eilutesSuma;
+                            }
+                        }
+                        cout << kategorijos[i] << ": " << suma << " Eur" << endl;
+                    }
+                }
+                break;
+            }
+            case 6: {
+                if (nuskaityta == 0)
+                {cout << "Pirmiausia nuskaitykite duomenis!" << endl;
+                    break;
+                }
+                ofstream out("ataskaita.txt");
+                if (!out)
+                {cout << "Nepavyko sukurti ataskaitos!" << endl;
+                    break;
+                }
+                out << fixed << setprecision(2);
+                double bendraSuma = 0;
+                out << "DVIRACIU PARDUOTUVES ATASKAITA\n\n";
+                for (int i = 0; i < n; i++)
+                {double suma = kainos[i] * kiekiai[i];
+                    double nuolaida = 0;
+                    if (kiekiai[i] >= 10)
+                        nuolaida = suma * 0.10;
+                    out << "Kategorija: " << kategorijos[i] << endl;
+                    out << "Preke: " << pavadinimai[i] << endl;
+                    out << "Kaina: " << kainos[i] << " Eur" << endl;
+                    out << "Kiekis: " << kiekiai[i] << endl;
+                    out << "Suma: " << suma << " Eur" << endl;
+                    out << "Nuolaida: " << nuolaida << " Eur" << endl;
+                    out << "Galutine suma: " << suma - nuolaida << " Eur\n\n";
+                    bendraSuma += suma - nuolaida;
+                } out << "Visa uzsakymo suma: " << bendraSuma << " Eur" << endl;
+                out.close();
+                cout << "Ataskaita issaugota!" << endl;
+                break;
+            }
             case 7: {
                 cout << "Programa baigta." << endl;
                 break;
