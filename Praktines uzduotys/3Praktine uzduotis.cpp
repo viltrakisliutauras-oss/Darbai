@@ -42,15 +42,13 @@ int main()
                 }
                 int klaida = 0;
                 for (int i = 0; i < n; i++)
-                {
-                    string eilute;
+                { string eilute;
                     getline(in, eilute);
                     int a = eilute.find(';');
                     int b = eilute.find(';', a + 1);
                     int c = eilute.find(';', b + 1);
                     if (a == -1 || b == -1 || c == -1)
-                    {
-                        klaida = 1;
+                    { klaida = 1;
                         break;
                     }
                     kategorijos[i] = eilute.substr(0, a);
@@ -58,8 +56,7 @@ int main()
                     kainos[i] = stod(eilute.substr(b + 1, c - b - 1));
                     kiekiai[i] = stoi(eilute.substr(c + 1));
                     if (kainos[i] <= 0 || kiekiai[i] <= 0)
-                    {
-                        klaida = 1;
+                    { klaida = 1;
                         break;
                     }
                 }
@@ -74,8 +71,67 @@ int main()
                 }
                 break;
             }
-            case 7:
-            {cout << "Programa baigta." << endl;
+            case 2: {
+                if (nuskaityta == 0)
+                {cout << "Pirmiausia nuskaitykite duomenis!" << endl;
+                    break;
+                }
+                cout << fixed << setprecision(2);
+                for (int i = 0; i < n; i++)
+                {double suma = kainos[i] * kiekiai[i];
+                    double nuolaida = 0;
+                    if (kiekiai[i] >= 10)
+                        nuolaida = suma * 0.10;
+                    cout << "\nKategorija: " << kategorijos[i] << endl;
+                    cout << "Preke: " << pavadinimai[i] << endl;
+                    cout << "Kaina: " << kainos[i] << " Eur" << endl;
+                    cout << "Kiekis: " << kiekiai[i] << endl;
+                    cout << "Suma: " << suma << " Eur" << endl;
+                    cout << "Nuolaida: " << nuolaida << " Eur" << endl;
+                    cout << "Galutine suma: " << suma - nuolaida << " Eur" << endl;
+                }
+                break;
+            }
+            case 3: {
+                if (nuskaityta == 0)
+                {cout << "Pirmiausia nuskaitykite duomenis!" << endl;
+                    break;
+                }
+                string kategorija;
+                cout << "Iveskite kategorija: ";
+                cin.ignore(10000, '\n');
+                getline(cin, kategorija);
+                int rasta = 0;
+                for (int i = 0; i < n; i++)
+                {if (kategorijos[i] == kategorija)
+                    {cout << pavadinimai[i] << " - "
+                             << kainos[i] << " Eur, kiekis: "
+                             << kiekiai[i] << endl;
+                        rasta = 1;
+                    }
+                }
+                if (rasta == 0)
+                    cout << "Tokios kategorijos nera!" << endl;
+                break;
+            }
+            case 4: {
+                if (nuskaityta == 0)
+                {cout << "Pirmiausia nuskaitykite duomenis!" << endl;
+                    break;
+                }
+                double suma = 0;
+                for (int i = 0; i < n; i++)
+                {double eilutesSuma = kainos[i] * kiekiai[i];
+                    if (kiekiai[i] >= 10)
+                        eilutesSuma *= 0.90;
+                    suma += eilutesSuma;
+                }
+                cout << fixed << setprecision(2);
+                cout << "Visa uzsakymo suma: " << suma << " Eur" << endl;
+                break;
+            }
+            case 7: {
+                cout << "Programa baigta." << endl;
                 break;
             }
             default:
