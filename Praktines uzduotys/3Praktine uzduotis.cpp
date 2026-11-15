@@ -93,7 +93,12 @@ int main()
     string kategorijos[100], pavadinimai[100];
     double kainos[100];
     int kiekiai[100];
-    int n = 0, choice=0, nuskaityta = 0;
+    int n = 0, choice = 0, nuskaityta = 0;
+    nuskaityta = nuskaityti(kategorijos, pavadinimai, kainos, kiekiai, n);
+    if (nuskaityta == 0)
+    {cout << "Nepavyko nuskaityti duomenu!" << endl;
+        return 0;
+    }
     do {
         cout << "\n===== DVIRACIU PARDUOTUVE =====" << endl;
         cout << "1. Nuskaityti duomenis" << endl;
@@ -146,20 +151,33 @@ int main()
                     break;
                 }
                 string kategorija;
-                cout << "Iveskite kategorija: ";
                 cin.ignore(10000, '\n');
-                getline(cin, kategorija);
+                do {cout << "Iveskite kategorija (Dviraciai, Dalys, Aksesuarai): ";
+                    getline(cin, kategorija);
+                    if (kategorija != "Dviraciai" && kategorija != "Dalys" && kategorija != "Aksesuarai")
+                        cout << "Neteisinga kategorija! Bandykite dar karta." << endl;
+                }
+                while (kategorija != "Dviraciai" && kategorija != "Dalys" && kategorija != "Aksesuarai");
+                cout << fixed << setprecision(2);
                 int rasta = 0;
                 for (int i = 0; i < n; i++)
-                {if (kategorijos[i] == kategorija)
-                    {cout << pavadinimai[i] << " - "
-                             << kainos[i] << " Eur, kiekis: "
-                             << kiekiai[i] << endl;
+                {
+                    if (kategorijos[i] == kategorija)
+                    {double suma = eilutesSuma(kainos[i], kiekiai[i]);
+                        double nuolaida = skaiciuotiNuolaida(suma, kiekiai[i]);
+                        cout << "\nPreke: " << pavadinimai[i] << endl;
+                        cout << "Kaina: " << kainos[i] << " Eur" << endl;
+                        cout << "Kiekis: " << kiekiai[i] << endl;
+                        cout << "Suma: " << suma << " Eur" << endl;
+                        cout << "Nuolaida: " << nuolaida << " Eur" << endl;
+                        cout << "Moketi: " << suma - nuolaida << " Eur" << endl;
                         rasta = 1;
                     }
                 }
                 if (rasta == 0)
-                    cout << "Tokios kategorijos nera!" << endl;
+                    cout << "Sioje kategorijoje prekiu nera!" << endl;
+                else
+                    cout << "Kategorijos bendra suma: " << kategorijosSuma(kategorijos, kainos, kiekiai, n, kategorija) << " Eur" << endl;
                 break;
             }
             case 4: {
