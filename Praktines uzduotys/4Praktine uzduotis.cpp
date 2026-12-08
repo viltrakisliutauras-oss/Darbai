@@ -9,7 +9,7 @@ struct menuItemType {
     double menuPrice;
 };
 void getData(vector<menuItemType>& menuList) {
-    ifstream fin("menu.txt");
+    ifstream fin("meniu.txt");
     if (!fin.is_open()) {
         cout << "Nepavyko atidaryti menu.txt" << endl;
         return;
