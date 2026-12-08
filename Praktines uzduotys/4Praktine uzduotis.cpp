@@ -32,3 +32,35 @@ void showMenu(const vector<menuItemType>& menuList) {
     cout << "Iveskite patiekalo numeri ir porciju skaiciu (iki 1000 vienam patiekalui)." << endl;
     cout << "Iveskite 0, jei norite baigti uzsakyma." << endl;
 }
+int skaicius() {
+    int n;
+    string eilute;
+    if (cin >> n) {
+        getline(cin, eilute);
+        if (eilute.empty()) return n;
+    } else {
+        if (cin.eof()) return -1;
+        cin.clear();
+        getline(cin, eilute);
+    }
+    return -1;
+}
+void printCheck(const vector<menuItemType>& menuList, const vector<int>& kiekiai) {
+    ofstream fout("receipt.txt");
+    if (!fout.is_open()) {
+        cout << "Nepavyko sukurti receipt.txt" << endl;
+    }
+    cout << fixed << setprecision(2);
+    fout << fixed << setprecision(2);
+    cout << "Sveiki atvyke i restorana Pusryciai!" << endl;
+    fout << "Sveiki atvyke i restorana Pusryciai!" << endl;
+    double suma = 0;
+    for (size_t i = 0; i < menuList.size(); i++) {
+        if (kiekiai[i] > 0) {
+            double eilutesSuma = kiekiai[i] * menuList[i].menuPrice;
+            suma += eilutesSuma;
+            cout << kiekiai[i] << " " << menuList[i].menuItem << " - " << eilutesSuma << " EUR" << endl;
+            fout << kiekiai[i] << " " << menuList[i].menuItem << " - " << eilutesSuma << " EUR" << endl;
+        }
+    }
+}
