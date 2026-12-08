@@ -63,4 +63,12 @@ void printCheck(const vector<menuItemType>& menuList, const vector<int>& kiekiai
             fout << kiekiai[i] << " " << menuList[i].menuItem << " - " << eilutesSuma << " EUR" << endl;
         }
     }
+    double pvm = suma * 0.21;
+    cout << "Tarpine suma: " << suma << " EUR" << endl;
+    cout << "Mokesciai (21%): " << pvm << " EUR" << endl;
+    cout << "Galutine suma: " << suma + pvm << " EUR" << endl;
+    fout << "Tarpine suma: " << suma << " EUR" << endl;
+    fout << "Mokesciai (21%): " << pvm << " EUR" << endl;
+    fout << "Galutine suma: " << suma + pvm << " EUR" << endl;
+    fout.close();
 }
