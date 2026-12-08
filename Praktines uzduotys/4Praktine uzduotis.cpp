@@ -72,3 +72,38 @@ void printCheck(const vector<menuItemType>& menuList, const vector<int>& kiekiai
     fout << "Galutine suma: " << suma + pvm << " EUR" << endl;
     fout.close();
 }
+int main() {
+    vector<menuItemType> menuList;
+    getData(menuList);
+    if (menuList.empty()) return 1;
+    vector<int> kiekiai(menuList.size(), 0);
+    showMenu(menuList);
+    while (true) {
+        cout << "Patiekalo numeris: ";
+        int pasirinkimas = skaicius();
+        if (!cin) return 0;
+        if (pasirinkimas == 0) break;
+        if (pasirinkimas < 1 || pasirinkimas > (int)menuList.size()) {
+            cout << "Iveskite numeri nuo 0 iki " << menuList.size() << endl;
+            continue;
+        }
+        int liko = 1000 - kiekiai[pasirinkimas - 1];
+        if (liko == 0) {
+            cout << "Pasiektas porciju limitas. Pasirinkite kita patiekala." << endl;
+            continue;
+        }
+        int kiekis;
+        do {
+            cout << "Porciju skaicius: ";
+            kiekis = skaicius();
+            if (!cin) return 0;
+            if (kiekis < 1 || kiekis > liko) {
+                cout << "Iveskite porciju skaiciu nuo 1 iki " << liko << endl;
+            }
+        } while (kiekis < 1 || kiekis > liko);
+        kiekiai[pasirinkimas - 1] += kiekis;
+    }
+    cout << endl;
+    printCheck(menuList, kiekiai);
+    return 0;
+}
