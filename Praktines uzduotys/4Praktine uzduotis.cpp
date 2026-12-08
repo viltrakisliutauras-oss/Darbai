@@ -23,3 +23,12 @@ void getData(vector<menuItemType>& menuList) {
     }
     fin.close();
 }
+void showMenu(const vector<menuItemType>& menuList) {
+    cout << "Pusryciu meniu" << endl;
+    cout << fixed << setprecision(2);
+    for (size_t i = 0; i < menuList.size(); i++) {
+        cout << i + 1 << ". " << menuList[i].menuItem << " - " << menuList[i].menuPrice << " EUR" << endl;
+    }
+    cout << "Iveskite patiekalo numeri ir porciju skaiciu (iki 1000 vienam patiekalui)." << endl;
+    cout << "Iveskite 0, jei norite baigti uzsakyma." << endl;
+}
