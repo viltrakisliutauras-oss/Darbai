@@ -3,6 +3,7 @@
 #include <vector>
 #include <string>
 #include <iomanip>
+#include <windows.h>
 using namespace std;
 struct menuItemType {
     string menuItem;
@@ -11,7 +12,7 @@ struct menuItemType {
 void getData(vector<menuItemType>& menuList) {
     ifstream fin("meniu.txt");
     if (!fin.is_open()) {
-        cout << "Nepavyko atidaryti menu.txt" << endl;
+        cout << "Nepavyko atidaryti meniu.txt" << endl;
         return;
     }
     string eilute;
@@ -24,10 +25,14 @@ void getData(vector<menuItemType>& menuList) {
     fin.close();
 }
 void showMenu(const vector<menuItemType>& menuList) {
-    cout << "Pusryciu meniu" << endl;
+    cout << "========== PUSRYCIU MENIU ==========" << endl;
+    cout << endl;
     cout << fixed << setprecision(2);
     for (size_t i = 0; i < menuList.size(); i++) {
-        cout << i + 1 << ". " << menuList[i].menuItem << " - " << menuList[i].menuPrice << " EUR" << endl;
+        cout << left << setw(4) << i + 1
+     << setw(45) << menuList[i].menuItem
+     << right << setw(5) << menuList[i].menuPrice
+     << " EUR" << endl;
     }
     cout << "Iveskite patiekalo numeri ir porciju skaiciu (iki 1000 vienam patiekalui)." << endl;
     cout << "Iveskite 0, jei norite baigti uzsakyma." << endl;
@@ -73,6 +78,8 @@ void printCheck(const vector<menuItemType>& menuList, const vector<int>& kiekiai
     fout.close();
 }
 int main() {
+    SetConsoleOutputCP(CP_UTF8);
+    SetConsoleCP(CP_UTF8);
     vector<menuItemType> menuList;
     getData(menuList);
     if (menuList.empty()) return 1;
